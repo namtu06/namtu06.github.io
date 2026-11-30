@@ -555,6 +555,82 @@
                     Copy the project content here.
                 </article>
             -->
+            <!-- ECG ARRHYTHMIA CLASSIFICATION -->
+
+            <article id="ecg-arrhythmia-classification" class="project">
+                <div class="project-header">
+                    <div>
+                        <h3>
+                            ECG Arrhythmia Classification Using Deep Convolutional Neural Network
+                            <button
+                                type="button"
+                                class="copy-section-link"
+                                data-copy-link
+                                aria-label="Copy link to ECG Arrhythmia Classification"
+                                title="Copy link to this section"
+                            >🔗</button>
+                        </h3>
+
+                        <p class="project-subtitle">
+                            Biomedical AI · Signal Processing · Machine Learning
+                        </p>
+                    </div>
+
+                    <span class="project-year">Ongoing</span>
+                </div>
+
+                <div class="project-description">
+
+                    <p>
+                        This project aims to develop a reproducible pipeline to classify
+                        annotated heartbeats from the MIT-BIH Arrhythmia Database into
+                        the five AAMI categories: N, S, V, F, and Q. It will compare
+                        engineered-feature and raw-waveform approaches while accounting
+                        for subject-level separation and class imbalance.
+                    </p>
+
+                    <div class="project-details">
+
+                        <div>
+                            <h4>Planned Workflow</h4>
+
+                            <ul>
+                                <li><b>Dataset exploration:</b> Download MIT-BIH, inspect recording headers and annotations, identify available ECG leads, and understand the annotation symbols.</li>
+                                <li><b>Heartbeat extraction:</b> Select a consistent ECG lead, extract fixed-length windows around annotated beats, and map annotations to AAMI classes.</li>
+                                <li><b>Preprocessing and splitting:</b> Apply signal normalization and justified filtering; assign subjects to training, validation, and test sets before extracting or allocating heartbeat segments.</li>
+                                <li><b>Random Forest baseline:</b> Extract engineered features and establish a traditional machine learning baseline.</li>
+                                <li><b>1D CNN:</b> Train a CNN directly on raw ECG segments using PyTorch.</li>
+                                <li><b>Evaluation and comparison:</b> Compare both models, examine class-wise performance, and investigate misclassified heartbeat examples.</li>
+                                <li><b>Documentation and presentation:</b> Publish the methodology, implementation, results, visualisations, and limitations in a reproducible GitHub repository.</li>
+                            </ul>
+                        </div>
+
+                        <div>
+                            <h4>Tools and technologies</h4>
+
+                            <p>
+                                Python · WFDB · NumPy · SciPy · Pandas · Matplotlib ·
+                                Scikit-learn · PyTorch
+                            </p>
+
+                            <h4>Dataset</h4>
+
+                            <p>
+                                <a
+                                    href="https://physionet.org/content/mitdb/"
+                                    class="project-link"
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                >
+                                    MIT-BIH Arrhythmia Database ↗
+                                </a>
+                            </p>
+                        </div>
+
+                    </div>
+                </div>
+            </article>
+
             <!-- AIRLINE PASSENGER SATISFACTION ANALYSIS -->
 
             <article id="airline-passenger-satisfaction-analysis" class="project">
