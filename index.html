@@ -13,11 +13,16 @@
 
 <body>
 
+    <nav class="page-timeline" aria-label="Page timeline">
+        <div class="timeline-track" aria-hidden="true">
+        </div>
+    </nav>
+
     <main class="container">
 
         <!-- HERO -->
 
-        <section class="hero">
+        <section id="top" data-timeline-label="Intro" class="hero">
 
             <div class="hero-image">
                 <img src="Screenshot 2026-07-20 230711.png" alt="Nam">
@@ -79,7 +84,7 @@
 
         <!-- EDUCATION -->
 
-        <section class="section education-section">
+        <section id="education" class="section education-section">
 
             <div class="section-heading">
                 <span>01</span>
@@ -319,7 +324,7 @@
 
         <!-- EXPERIENCE -->
 
-        <section class="section experience-section">
+        <section id="experience" class="section experience-section">
 
             <div class="section-heading">
                 <span>02</span>
@@ -396,11 +401,19 @@
 
                     <p class="experience-stats">
                         <b>99 CPTAC GBM samples</b> ·
-                        <b>10 GTEx controls</b> ·
+                        <b>17 GTEx controls</b> ·
                         <b>55,000+ genes</b> ·
                         <b>28,000+ significant DEGs</b>
                     </p>
-
+                    <div class="project-details experience-tools">
+                        <div>
+                            <h4>Tools & Technologies</h4>
+                            <p>
+                                Python · Pandas · NumPy · Statsmodels ·
+                                Scikit-learn · Matplotlib · Power BI
+                            </p>
+                        </div>
+                    </div>
                     <p>
                         <a
                             href="https://github.com/namtu06/BIO_RA"
@@ -510,20 +523,6 @@
                         </figcaption>
 
                     </figure>
-
-                </div>
-
-
-                <!-- Tools -->
-
-                <div class="experience-tools">
-
-                    <b>Tools</b>
-
-                    <span>
-                        Python · pandas · NumPy · PyDESeq2 · GSEApy ·
-                        GEOparse · Git
-                    </span>
 
                 </div>
 
@@ -1057,6 +1056,117 @@
     </main>
 
     <script>
+        const timeline = document.querySelector(".page-timeline");
+        const main = document.querySelector("main");
+
+        if (timeline && main) {
+            let timelineSections = [];
+            let timelineUpdatePending = false;
+
+            const updateTimeline = () => {
+                const activeSection = timelineSections.reduce((active, section) => {
+                    return section.getBoundingClientRect().top <= window.innerHeight * 0.4
+                        ? section
+                        : active;
+                }, timelineSections[0]);
+
+                timeline.querySelectorAll("[data-timeline-section]").forEach((link) => {
+                    const isActive = link.dataset.timelineSection === activeSection?.id;
+                    link.classList.toggle("is-active", isActive);
+
+                    if (isActive) {
+                        link.setAttribute("aria-current", "location");
+                    } else {
+                        link.removeAttribute("aria-current");
+                    }
+                });
+
+                timelineUpdatePending = false;
+            };
+
+            const refreshTimelineSections = () => {
+                const sections = [...main.querySelectorAll(":scope > section")];
+                const usedIds = new Set();
+                const existingLinks = new Map(
+                    [...timeline.querySelectorAll("[data-timeline-section]")].map((link) => [
+                        link.dataset.timelineSection,
+                        link
+                    ])
+                );
+
+                timelineSections = sections.map((section, index) => {
+                    const heading = section.querySelector(".section-heading h2, h1, h2");
+                    const label = section.dataset.timelineLabel
+                        || heading?.textContent.trim()
+                        || `Section ${index + 1}`;
+                    const baseId = label.toLowerCase()
+                        .replace(/[^a-z0-9]+/g, "-")
+                        .replace(/^-|-$/g, "")
+                        || `section-${index + 1}`;
+                    const baseSectionId = section.id || baseId;
+                    let id = baseSectionId;
+                    let suffix = 2;
+
+                    while (usedIds.has(id) || (
+                        document.getElementById(id) && document.getElementById(id) !== section
+                    )) {
+                        id = `${baseSectionId}-${suffix}`;
+                        suffix += 1;
+                    }
+
+                    section.id = id;
+                    usedIds.add(id);
+
+                    let link = existingLinks.get(id);
+                    if (!link) {
+                        link = document.createElement("a");
+                        link.dataset.timelineSection = id;
+                        const dot = document.createElement("span");
+                        dot.className = "timeline-dot";
+                        dot.setAttribute("aria-hidden", "true");
+
+                        const timelineLabel = document.createElement("span");
+                        timelineLabel.className = "timeline-label";
+                        link.append(dot, timelineLabel);
+                        timeline.append(link);
+                    }
+
+                    link.href = `#${encodeURIComponent(id)}`;
+                    link.setAttribute("aria-label", label);
+                    link.querySelector(".timeline-label").textContent = label;
+
+                    existingLinks.delete(id);
+
+                    return section;
+                });
+
+                existingLinks.forEach((link) => link.remove());
+                timeline.hidden = timelineSections.length === 0;
+                updateTimeline();
+            };
+
+            const scheduleTimelineUpdate = () => {
+                if (!timelineUpdatePending) {
+                    timelineUpdatePending = true;
+                    window.requestAnimationFrame(updateTimeline);
+                }
+            };
+
+            window.addEventListener("scroll", scheduleTimelineUpdate, { passive: true });
+            window.addEventListener("resize", refreshTimelineSections);
+            new MutationObserver(refreshTimelineSections).observe(main, {
+                childList: true,
+                characterData: true,
+                subtree: true
+            });
+
+            if ("ResizeObserver" in window) {
+                new ResizeObserver(refreshTimelineSections).observe(main);
+            }
+
+            refreshTimelineSections();
+        }
+
         document.querySelectorAll("[data-copy-link]").forEach((button) => {
             button.addEventListener("click", async () => {
                 const section = button.closest("[id]");

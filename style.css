@@ -45,8 +45,102 @@ body {
     line-height: 1.6;
 }
 
+html {
+    scroll-behavior: smooth;
+    scrollbar-width: none;
+}
+
+::-webkit-scrollbar {
+    display: none;
+}
+
+::selection {
+    background: var(--accent);
+    color: var(--hover-text);
+}
+
 a {
     color: var(--link);
+}
+
+.page-timeline {
+    position: fixed;
+    z-index: 10;
+    top: 50%;
+    left: clamp(14px, calc((100vw - 1100px) / 2), 40px);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 18px;
+    width: 220px;
+    height: min(62vh, 520px);
+    min-height: 300px;
+    max-height: 75vh;
+    padding: 8px;
+    overflow-y: auto;
+    transform: translateY(-50%);
+    scrollbar-width: none;
+}
+
+.page-timeline a {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-shrink: 0;
+    color: var(--muted);
+    text-decoration: none;
+}
+
+.timeline-track {
+    position: absolute;
+    top: 15px;
+    bottom: 15px;
+    left: 14px;
+    width: 2px;
+    background: var(--border);
+}
+
+.timeline-dot {
+    position: relative;
+    z-index: 1;
+    width: 13px;
+    height: 13px;
+    flex: 0 0 13px;
+    border: 1px solid var(--muted-subtle);
+    border-radius: 50%;
+    background: var(--bg);
+    transition: background 0.2s, border-color 0.2s, transform 0.2s;
+}
+
+.timeline-label {
+    color: var(--muted);
+    font-size: 1.0rem;
+    font-weight: 500;
+    line-height: 1.4;
+    white-space: nowrap;
+    opacity: 0.55;
+    transition: color 0.2s, opacity 0.2s;
+}
+
+.page-timeline a.is-active {
+    color: var(--text);
+}
+
+.page-timeline a.is-active .timeline-dot {
+    border-color: var(--accent);
+    background: var(--accent);
+    transform: scale(1.15);
+}
+
+.page-timeline a.is-active .timeline-label {
+    color: var(--text);
+    opacity: 1;
+}
+
+.page-timeline a:focus-visible {
+    outline: 2px solid var(--link);
+    outline-offset: 5px;
 }
 
 
@@ -583,30 +677,7 @@ h2 {
 ======================================== */
 
 .experience-tools {
-    display: flex;
-
-    align-items: baseline;
-
-    gap: 12px;
-
-    margin-top: 30px;
-
-    padding-top: 15px;
-
-    border-top: 1px solid var(--border);
-
-    color: var(--muted);
-
-    font-size: 0.85rem;
-
-    line-height: 1.6;
-}
-
-
-.experience-tools b {
-    color: var(--text);
-
-    font-weight: 600;
+    margin-top: 25px;
 }
 
 
@@ -982,13 +1053,6 @@ h2 {
     }
 
 
-    .experience-tools {
-        flex-direction: column;
-
-        gap: 3px;
-    }
-
-
     /* PROJECTS */
 
     .project-header {
@@ -996,7 +1060,6 @@ h2 {
 
         gap: 5px;
     }
-
 
     .project-main {
         grid-template-columns: 1fr;
@@ -1009,4 +1072,59 @@ h2 {
         grid-template-columns: 1fr;
     }
 
+}
+
+@media (max-width: 700px) {
+    .page-timeline {
+        top: auto;
+        left: auto;
+        right: 50%;
+        bottom: 12px;
+        flex-direction: row;
+        justify-content: flex-start;
+        gap: 20px;
+        width: max-content;
+        max-width: calc(100vw - 32px);
+        height: auto;
+        min-height: 0;
+        max-height: none;
+        padding: 11px 14px;
+        border: 1px solid var(--border);
+        border-radius: 999px;
+        background: rgba(28, 28, 29, 0.9);
+        box-shadow: 0 4px 18px rgba(0, 0, 0, 0.25);
+        backdrop-filter: blur(12px);
+        transform: translateX(50%);
+        overflow-x: auto;
+        overflow-y: hidden;
+    }
+
+    .page-timeline a {
+        flex: 0 0 auto;
+    }
+
+    .timeline-track {
+        top: 50%;
+        right: 21px;
+        bottom: auto;
+        left: 21px;
+        width: auto;
+        height: 1px;
+        transform: translateY(-50%);
+    }
+
+    .timeline-label {
+        display: none;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    .timeline-dot,
+    .timeline-label {
+        transition: none;
+    }
 }
