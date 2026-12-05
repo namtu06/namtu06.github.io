@@ -1074,7 +1074,7 @@ h2 {
 
 }
 
-@media (max-width: 700px) {
+@media (max-width: 1024px) {
     .page-timeline {
         top: auto;
         left: auto;
