@@ -579,14 +579,18 @@
                     <span class="project-year">Ongoing</span>
                 </div>
 
+                
                 <div class="project-description">
 
                     <p>
-                        This project aims to develop a reproducible pipeline to classify
-                        annotated heartbeats from the MIT-BIH Arrhythmia Database into
-                        the five AAMI categories: N, S, V, F, and Q. It will compare
-                        engineered-feature and raw-waveform approaches while accounting
-                        for subject-level separation and class imbalance.
+                        This project aims to develop a reproducible deep learning pipeline
+                        for five-class heartbeat classification using the MIT-BIH Arrhythmia
+                        Database. Expert-annotated ECG recordings are mapped to the five
+                        AAMI heartbeat categories: N, S, V, F, and Q. A residual
+                        one-dimensional convolutional neural network (1D CNN) is developed
+                        to learn arrhythmia patterns directly from raw ECG waveforms,
+                        with subject-independent data splitting to prevent patient-level
+                        data leakage.
                     </p>
 
                     <div class="project-details">
@@ -595,13 +599,21 @@
                             <h4>Planned Workflow</h4>
 
                             <ul>
-                                <li><b>Dataset exploration:</b> Download MIT-BIH, inspect recording headers and annotations, identify available ECG leads, and understand the annotation symbols.</li>
-                                <li><b>Heartbeat extraction:</b> Select a consistent ECG lead, extract fixed-length windows around annotated beats, and map annotations to AAMI classes.</li>
-                                <li><b>Preprocessing and splitting:</b> Apply signal normalization and justified filtering; assign subjects to training, validation, and test sets before extracting or allocating heartbeat segments.</li>
-                                <li><b>Random Forest baseline:</b> Extract engineered features and establish a traditional machine learning baseline.</li>
-                                <li><b>1D CNN:</b> Train a CNN directly on raw ECG segments using PyTorch.</li>
-                                <li><b>Evaluation and comparison:</b> Compare both models, examine class-wise performance, and investigate misclassified heartbeat examples.</li>
-                                <li><b>Documentation and presentation:</b> Publish the methodology, implementation, results, visualisations, and limitations in a reproducible GitHub repository.</li>
+                                <li><b>Dataset exploration:</b> Download and inspect the MIT-BIH Arrhythmia Database, examine recording headers and expert annotations, identify ECG leads, and analyze heartbeat annotation distributions.</li>
+
+                                <li><b>Heartbeat extraction:</b> Select the MLII ECG lead, extract fixed-length 252-sample windows centred around annotated R-peaks, and map beat annotations to the five AAMI categories.</li>
+
+                                <li><b>Preprocessing and splitting:</b> Establish subject-independent training, validation, and test sets to prevent patient-level data leakage. Apply consistent signal normalization, with preprocessing parameters fitted exclusively on training data.</li>
+
+                                <li><b>Model development:</b> Implement a residual 1D CNN (ResNet-style) in PyTorch, using convolutional blocks with progressively increasing channel dimensions, residual connections, global average pooling, and a five-class classification head.</li>
+
+                                <li><b>Training and optimization:</b> Train the network using class-aware strategies to address class imbalance, optimize hyperparameters using validation performance, and monitor training and validation learning curves.</li>
+
+                                <li><b>Evaluation and error analysis:</b> Evaluate the final model on the held-out test set using accuracy, macro F1-score, per-class precision and recall, and confusion matrices. Investigate misclassified heartbeats and class-specific performance.</li>
+
+                                <li><b>Computational benchmarking:</b> Assess model complexity and efficiency through parameter count, training and inference time, and checkpoint size.</li>
+
+                                <li><b>Documentation and presentation:</b> Publish the methodology, implementation, experimental results, visualizations, and limitations in a reproducible GitHub repository.</li>
                             </ul>
                         </div>
 
@@ -647,7 +659,7 @@
                 <div class="project-header">
                     <div>
                         <h3>
-                            End-to-End Airline Passenger Satisfaction Analysis
+                            End-to-End Airline Passenger Satisfaction Analysis - Traditional Machine Learning
                             <button
                                 type="button"
                                 class="copy-section-link"
@@ -786,7 +798,7 @@
                     <div>
 
                         <h3>
-                            ECG Amplifier & Signal Acquisition
+                            ECG Amplifier & Signal Acquisition - Circuit Design
                             <button
                                 type="button"
                                 class="copy-section-link"
