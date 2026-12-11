@@ -558,6 +558,7 @@
             -->
             <!-- ECG ARRHYTHMIA CLASSIFICATION -->
 
+            
             <article id="ecg-arrhythmia-classification" class="project">
                 <div class="project-header">
                     <div>
@@ -580,18 +581,18 @@
                     <span class="project-year">Ongoing</span>
                 </div>
 
-                
                 <div class="project-description">
 
                     <p>
-                        This project aims to develop a reproducible deep learning pipeline
-                        for five-class heartbeat classification using the MIT-BIH Arrhythmia
-                        Database. Expert-annotated ECG recordings are mapped to the five
-                        AAMI heartbeat categories: N, S, V, F, and Q. A residual
-                        one-dimensional convolutional neural network (1D CNN) is developed
-                        to learn arrhythmia patterns directly from raw ECG waveforms,
-                        with subject-independent data splitting to prevent patient-level
-                        data leakage.
+                        This project aims to develop and systematically evaluate a
+                        one-dimensional Convolutional Neural Network (1D CNN) for five-class
+                        ECG heartbeat classification using the MIT-BIH Arrhythmia Database
+                        and AAMI heartbeat categories (N, S, V, F, and Q). A residual
+                        CNN architecture (1D ResNet) is developed in PyTorch to learn
+                        arrhythmia patterns directly from heartbeat-centred ECG waveforms.
+                        The project investigates classification performance, model
+                        optimization, and cross-dataset generalisation using the independent
+                        St Petersburg INCART 12-lead Arrhythmia Database.
                     </p>
 
                     <div class="project-details">
@@ -600,21 +601,23 @@
                             <h4>Planned Workflow</h4>
 
                             <ul>
-                                <li><b>Dataset exploration:</b> Download and inspect the MIT-BIH Arrhythmia Database, examine recording headers and expert annotations, identify ECG leads, and analyze heartbeat annotation distributions.</li>
+                                <li><b>Dataset exploration and preparation:</b> Explore the MIT-BIH Arrhythmia Database, inspect ECG recordings, leads, and expert beat annotations, and analyse heartbeat class distributions. Select the MLII lead and extract fixed-length 252-sample windows centred around annotated R-peaks. Map annotation symbols to the five AAMI heartbeat categories.</li>
 
-                                <li><b>Heartbeat extraction:</b> Select the MLII ECG lead, extract fixed-length 252-sample windows centred around annotated R-peaks, and map beat annotations to the five AAMI categories.</li>
+                                <li><b>Preprocessing and data splitting:</b> Investigate signal filtering and normalization strategies. Establish subject-independent training, validation, and test sets to prevent patient-level data leakage, ensuring recordings from the same subject remain in the same split. Fit preprocessing statistics exclusively on training data.</li>
 
-                                <li><b>Preprocessing and splitting:</b> Establish subject-independent training, validation, and test sets to prevent patient-level data leakage. Apply consistent signal normalization, with preprocessing parameters fitted exclusively on training data.</li>
+                                <li><b>CNN baseline development:</b> Implement a custom residual 1D CNN (ResNet-style) in PyTorch, consisting of convolutional residual blocks, progressively increasing channel dimensions, Batch Normalization, ReLU activations, global average pooling, and a five-class classification head. Establish a reproducible training and evaluation pipeline.</li>
 
-                                <li><b>Model development:</b> Implement a residual 1D CNN (ResNet-style) in PyTorch, using convolutional blocks with progressively increasing channel dimensions, residual connections, global average pooling, and a five-class classification head.</li>
+                                <li><b>Model optimization:</b> Conduct controlled experiments investigating convolutional depth, filter numbers, kernel sizes, and residual block configurations. Compare normalization methods, including Batch, Group, and Layer Normalization, and investigate training strategies such as learning rate scheduling, weight decay, dropout, early stopping, and class-weighted loss.</li>
 
-                                <li><b>Training and optimization:</b> Train the network using class-aware strategies to address class imbalance, optimize hyperparameters using validation performance, and monitor training and validation learning curves.</li>
+                                <li><b>Temporal feature investigation:</b> Evaluate whether incorporating beat-to-beat timing information, including previous, current, and relative RR intervals, improves heartbeat classification compared with the morphology-only CNN baseline.</li>
 
-                                <li><b>Evaluation and error analysis:</b> Evaluate the final model on the held-out test set using accuracy, macro F1-score, per-class precision and recall, and confusion matrices. Investigate misclassified heartbeats and class-specific performance.</li>
+                                <li><b>Model evaluation and error analysis:</b> Evaluate classification performance using accuracy, macro precision, recall and F1-score, per-class metrics, and confusion matrices. Investigate minority-class performance, misclassified heartbeats, and potential overfitting.</li>
 
-                                <li><b>Computational benchmarking:</b> Assess model complexity and efficiency through parameter count, training and inference time, and checkpoint size.</li>
+                                <li><b>Cross-dataset generalisation:</b> Evaluate the selected MIT-BIH-trained model on the independent St Petersburg INCART 12-lead Arrhythmia Database. Investigate differences in ECG leads, sampling frequencies, amplitude scaling, and recording conditions, and assess their effects on external classification performance.</li>
 
-                                <li><b>Documentation and presentation:</b> Publish the methodology, implementation, experimental results, visualizations, and limitations in a reproducible GitHub repository.</li>
+                                <li><b>Computational benchmarking:</b> Assess model complexity and computational efficiency through training time, inference latency, number of trainable parameters, and model checkpoint size.</li>
+
+                                <li><b>Documentation and presentation:</b> Document the methodology, implementation, controlled experiments, evaluation results, visualizations, and limitations in a reproducible GitHub repository.</li>
                             </ul>
                         </div>
 
@@ -626,21 +629,22 @@
                                 Scikit-learn · PyTorch
                             </p>
 
-                            <h4>Dataset</h4>
-                            
-                            <p>
-                                    <a
-                                        href="https://github.com/namtu06/ecg-deep-learning"
-                                        class="project-link"
-                                    >
-                                        ECG Deep learning Project GitHub repo
-                                    </a>
-                            </p>
-
+                            <h4>Datasets</h4>
 
                             <p>
                                 <a
-                                    href="https://physionet.org/content/mitdb/"
+                                    href="https://github.com/namtu06/ecg-deep-learning"
+                                    class="project-link"
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                >
+                                    ECG Deep Learning Project GitHub repo ↗
+                                </a>
+                            </p>
+
+                            <p>
+                                <a
+                                    href="https://physionet.org/content/mitdb/1.0.0/"
                                     class="project-link"
                                     target="_blank"
                                     rel="noopener noreferrer"
@@ -648,11 +652,23 @@
                                     MIT-BIH Arrhythmia Database ↗
                                 </a>
                             </p>
+
+                            <p>
+                                <a
+                                    href="https://physionet.org/content/incartdb/1.0.0/"
+                                    class="project-link"
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                >
+                                    St Petersburg INCART 12-lead Arrhythmia Database ↗
+                                </a>
+                            </p>
                         </div>
 
                     </div>
                 </div>
             </article>
+
 
             <!-- AIRLINE PASSENGER SATISFACTION ANALYSIS -->
 
