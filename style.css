@@ -368,6 +368,47 @@ h2 {
 }
 
 
+.education-details {
+    margin-top: 10px;
+    margin-bottom: 0;
+}
+
+
+.education-details summary {
+    cursor: pointer;
+
+    color: var(--muted);
+
+    font-size: 0.9rem;
+
+    list-style: none;
+
+    display: inline-flex;
+    align-items: center;
+
+    gap: 8px;
+}
+
+
+.education-details summary::-webkit-details-marker {
+    display: none;
+}
+
+
+.education-details summary::before {
+    content: "›";
+
+    font-size: 1.2rem;
+
+    transition: transform 0.2s ease;
+}
+
+
+.education-details[open] summary::before {
+    transform: rotate(90deg);
+}
+
+
 .coursework {
     margin-top: 10px;
     margin-bottom: 0;
