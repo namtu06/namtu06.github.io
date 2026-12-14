@@ -602,40 +602,41 @@
                 <div class="project-description">
 
                     <p>
-                        This project aims to develop and systematically evaluate a
-                        one-dimensional Convolutional Neural Network (1D CNN) for five-class
-                        ECG heartbeat classification using the MIT-BIH Arrhythmia Database
-                        and AAMI heartbeat categories (N, S, V, F, and Q). A residual
-                        CNN architecture (1D ResNet) is developed in PyTorch to learn
-                        arrhythmia patterns directly from heartbeat-centred ECG waveforms.
-                        The project investigates classification performance, model
-                        optimization, and cross-dataset generalisation using the independent
-                        St Petersburg INCART 12-lead Arrhythmia Database.
+                        An ongoing PyTorch project developing and comparing 1D Residual CNNs
+                        for five-class ECG heartbeat classification using the MIT-BIH
+                        Arrhythmia Database and AAMI heartbeat categories (N, S, V, F, Q).
+                        The completed pipeline includes patient-independent preprocessing,
+                        morphology-only and RR-enhanced models, controlled hyperparameter
+                        optimization, and final model retraining. Cross-dataset evaluation
+                        on the independent St Petersburg INCART database remains in progress.
                     </p>
+
+                    <p>
+                                <a
+                                    href="https://github.com/namtu06/ecg-deep-learning"
+                                    class="project-link"
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                >
+                                    ECG Deep Learning Project GitHub repo ↗
+                                </a>
+                            </p>
 
                     <div class="project-details">
 
                         <div>
-                            <h4>Planned Workflow</h4>
+                            <h4>Project status</h4>
 
                             <ul>
-                                <li><b>Dataset exploration and preparation:</b> Explore the MIT-BIH Arrhythmia Database, inspect ECG recordings, leads, and expert beat annotations, and analyse heartbeat class distributions. Select the MLII lead and extract fixed-length 252-sample windows centred around annotated R-peaks. Map annotation symbols to the five AAMI heartbeat categories.</li>
+                                <li><b>Completed data preparation:</b> Extracted 252-sample, R-peak-centred MLII windows, mapped annotations to five AAMI classes, added RR-interval features, and created subject-independent MIT-BIH splits. Prepared Lead II INCART data for later external testing.</li>
 
-                                <li><b>Preprocessing and data splitting:</b> Investigate signal filtering and normalization strategies. Establish subject-independent training, validation, and test sets to prevent patient-level data leakage, ensuring recordings from the same subject remain in the same split. Fit preprocessing statistics exclusively on training data.</li>
+                                <li><b>Models developed:</b> Implemented custom morphology-only and RR-enhanced 1D ResNets in PyTorch. The RR-enhanced network combines waveform features with previous, next, and relative RR intervals.</li>
 
-                                <li><b>CNN baseline development:</b> Implement a custom residual 1D CNN (ResNet-style) in PyTorch, consisting of convolutional residual blocks, progressively increasing channel dimensions, Batch Normalization, ReLU activations, global average pooling, and a five-class classification head. Establish a reproducible training and evaluation pipeline.</li>
+                                <li><b>Optimization completed:</b> Tested network depth, normalization, dropout, learning rate, weight decay, batch size, class weighting, sampling, and loss functions using validation macro-F1. The selected configuration retrained as a 16-block RR-enhanced ResNet with BatchNorm and dropout 0.2.</li>
 
-                                <li><b>Model optimization:</b> Conduct controlled experiments investigating convolutional depth, filter numbers, kernel sizes, and residual block configurations. Compare normalization methods, including Batch, Group, and Layer Normalization, and investigate training strategies such as learning rate scheduling, weight decay, dropout, early stopping, and class-weighted loss.</li>
+                                <li><b>Current results:</b> The optimization experiment reached 0.8219 validation accuracy and 0.4708 validation macro-F1; these results are not the held-out test performance. The final checkpoint and training history have been saved.</li>
 
-                                <li><b>Temporal feature investigation:</b> Evaluate whether incorporating beat-to-beat timing information, including previous, current, and relative RR intervals, improves heartbeat classification compared with the morphology-only CNN baseline.</li>
-
-                                <li><b>Model evaluation and error analysis:</b> Evaluate classification performance using accuracy, macro precision, recall and F1-score, per-class metrics, and confusion matrices. Investigate minority-class performance, misclassified heartbeats, and potential overfitting.</li>
-
-                                <li><b>Cross-dataset generalisation:</b> Evaluate the selected MIT-BIH-trained model on the independent St Petersburg INCART 12-lead Arrhythmia Database. Investigate differences in ECG leads, sampling frequencies, amplitude scaling, and recording conditions, and assess their effects on external classification performance.</li>
-
-                                <li><b>Computational benchmarking:</b> Assess model complexity and computational efficiency through training time, inference latency, number of trainable parameters, and model checkpoint size.</li>
-
-                                <li><b>Documentation and presentation:</b> Document the methodology, implementation, controlled experiments, evaluation results, visualizations, and limitations in a reproducible GitHub repository.</li>
+                                <li><b>Remaining evaluation:</b> Finalize the consolidated notebook and evaluate the final model on the held-out MIT-BIH test set and external INCART recordings. Report per-class metrics, confusion matrices, generalisation differences, inference latency, and limitations.</li>
                             </ul>
                         </div>
 
@@ -649,16 +650,7 @@
 
                             <h4>Datasets</h4>
 
-                            <p>
-                                <a
-                                    href="https://github.com/namtu06/ecg-deep-learning"
-                                    class="project-link"
-                                    target="_blank"
-                                    rel="noopener noreferrer"
-                                >
-                                    ECG Deep Learning Project GitHub repo ↗
-                                </a>
-                            </p>
+                            
 
                             <p>
                                 <a
