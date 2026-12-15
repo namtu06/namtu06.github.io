@@ -373,6 +373,23 @@ h2 {
     margin-bottom: 0;
 }
 
+.education-details > p {
+    margin-left: 60px;
+}
+
+.education-details > .degree-details-content {
+    margin-left: 60px;
+}
+
+.degree-details-list {
+    margin: 8px 0 0;
+    padding-left: 18px;
+    color: var(--muted);
+}
+
+.degree-details-list li {
+    margin-bottom: 4px;
+}
 
 .education-details summary {
     cursor: pointer;
@@ -414,6 +431,9 @@ h2 {
     margin-bottom: 0;
 }
 
+.education-details > .coursework {
+    margin-left: 60px;
+}
 
 .coursework summary {
     cursor: pointer;
@@ -1120,7 +1140,7 @@ h2 {
 
 }
 
-@media (max-width: 1200px), (pointer: coarse) {
+@media (max-width: 1560px), (pointer: coarse) {
     .page-timeline {
         top: auto;
         left: auto;
