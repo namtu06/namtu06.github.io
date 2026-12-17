@@ -582,7 +582,6 @@
             -->
             <!-- ECG ARRHYTHMIA CLASSIFICATION -->
 
-            
             <article id="ecg-arrhythmia-classification" class="project">
                 <div class="project-header">
                     <div>
@@ -598,79 +597,197 @@
                         </h3>
 
                         <p class="project-subtitle">
-                            Biomedical AI · Signal Processing · Machine Learning
+                            Biomedical AI · Signal Processing · Deep Learning
                         </p>
                     </div>
 
-                    <span class="project-year">Ongoing</span>
+                    <span class="project-year">2026</span>
                 </div>
 
                 <div class="project-description">
 
-                    <p>
-                        An ongoing PyTorch project developing and comparing 1D Residual CNNs
-                        for five-class ECG heartbeat classification using the MIT-BIH
-                        Arrhythmia Database and AAMI heartbeat categories (N, S, V, F, Q).
-                        The completed pipeline includes patient-independent preprocessing,
-                        morphology-only and RR-enhanced models, controlled hyperparameter
-                        optimization, and final model retraining. Cross-dataset evaluation
-                        on the independent St Petersburg INCART database remains in progress.
-                    </p>
+                    <!-- MAIN CONTENT: TEXT LEFT, ARCHITECTURE DIAGRAM RIGHT -->
 
-                    <p>
+                    <div class="ecg-project-main">
+
+                        <div class="ecg-project-info">
+
+                            <p>
+                                A PyTorch project developing a custom 1D Residual CNN for five-class
+                                ECG heartbeat classification using the MIT-BIH Arrhythmia Database
+                                and AAMI heartbeat categories (N, S, V, F, Q). The pipeline combines
+                                ECG waveform morphology with RR-interval features and uses
+                                patient-independent data splits, systematic hyperparameter
+                                optimization, and independent cross-dataset evaluation on the
+                                St Petersburg INCART database.
+                            </p>
+
+                            <p>
                                 <a
                                     href="https://namtu06.github.io/ecg-deep-learning/"
                                     class="project-link"
                                     target="_blank"
                                     rel="noopener noreferrer"
                                 >
-                                    Project status page ↗
+                                    Project status and technical details ↗
                                 </a>
                             </p>
 
-                    <div class="project-details">
+                            <div class="project-details">
 
-                        <div>
-                            <h4>Project status</h4>
+                                <div>
+                                    <h4>Project results</h4>
 
-                            <ul>
-                                <li><b>Completed data preparation:</b> Extracted 252-sample, R-peak-centred MLII windows, mapped annotations to five AAMI classes, added RR-interval features, and created subject-independent MIT-BIH splits. Prepared Lead II INCART data for later external testing.</li>
+                                    <ul>
+                                        <li>
+                                            <b>Model architecture:</b>
+                                            Developed a 16-block RR-enhanced 1D ResNet with
+                                            Batch Normalization and dropout (0.2), combining
+                                            learned waveform representations with three
+                                            RR-interval features.
+                                        </li>
 
-                                <li><b>Models developed:</b> Implemented custom morphology-only and RR-enhanced 1D ResNets in PyTorch. The RR-enhanced network combines waveform features with previous, next, and relative RR intervals.</li>
+                                        <li>
+                                            <b>Model optimization:</b>
+                                            Conducted controlled experiments covering network
+                                            depth, normalization, dropout, learning rate,
+                                            weight decay, batch size, class weighting,
+                                            sampling strategies, and loss functions. Selected
+                                            the final configuration using validation macro-F1.
+                                        </li>
 
-                                <li><b>Optimization completed:</b> Tested network depth, normalization, dropout, learning rate, weight decay, batch size, class weighting, sampling, and loss functions using validation macro-F1. The selected configuration retrained as a 16-block RR-enhanced ResNet with BatchNorm and dropout 0.2.</li>
+                                        <li>
+                                            <b>MIT-BIH evaluation:</b>
+                                            Achieved 82.73% accuracy and 0.3305 macro-F1 on
+                                            the held-out test set. Evaluation included
+                                            per-class metrics, confusion matrices, and
+                                            detailed error analysis.
+                                        </li>
 
-                                <li><b>Current results:</b> The optimization experiment reached 0.8219 validation accuracy and 0.4708 validation macro-F1; these results are not the held-out test performance. The final checkpoint and training history have been saved.</li>
+                                        <li>
+                                            <b>Cross-dataset evaluation:</b>
+                                            Evaluated the model on the independent INCART
+                                            database without fine-tuning, achieving 91.74%
+                                            accuracy and 0.3543 macro-F1. Class-wise
+                                            performance varied between datasets, highlighting
+                                            remaining challenges in minority-class classification.
+                                        </li>
 
-                                <li><b>Remaining evaluation:</b> Finalize the consolidated notebook and evaluate the final model on the held-out MIT-BIH test set and external INCART recordings. Report per-class metrics, confusion matrices, generalisation differences, inference latency, and limitations.</li>
-                            </ul>
+                                        <li>
+                                            <b>Computational benchmark:</b>
+                                            Measured CPU inference throughput at approximately
+                                            1,021 beats per second, with an average latency of
+                                            0.98 ms per beat. The model contains approximately
+                                            5.01 million parameters.
+                                        </li>
+                                    </ul>
+                                </div>
+
+                                <div>
+                                    <h4>Tools and technologies</h4>
+
+                                    <p>
+                                        Python · PyTorch · WFDB · NumPy · SciPy · Pandas ·
+                                        Matplotlib · Scikit-learn
+                                    </p>
+
+                                    <p>
+                                        <a
+                                            href="https://github.com/namtu06/ecg-deep-learning"
+                                            class="project-link"
+                                            target="_blank"
+                                            rel="noopener noreferrer"
+                                        >
+                                            ECG Deep Learning GitHub repository ↗
+                                        </a>
+                                    </p>
+                                </div>
+
+                            </div>
                         </div>
 
-                        <div>
-                            <h4>Tools and technologies</h4>
+                        <!-- FEATURE IMAGE: RR-NET ARCHITECTURE -->
 
-                            <p>
-                                Python · WFDB · NumPy · SciPy · Pandas · Matplotlib ·
-                                Scikit-learn · PyTorch
-                            </p>
-
-                       
-
-                            
-                            <p>
-                                <a
-                                    href="https://github.com/namtu06/ecg-deep-learning"
-                                    class="project-link"
-                                    target="_blank"
-                                    rel="noopener noreferrer"
-                                >
-                                    ECG Deep Learning Project GitHub repo ↗
-                                </a>
-                            </p>
-            
-                        </div>
+                        <figure class="ecg-project-feature-image">
+                            <img
+                                src="images/projects/ecg_dl/RR_net_diagram.svg"
+                                alt="Architecture diagram of the RR-enhanced 1D Residual Neural Network"
+                                loading="lazy"
+                            >
+                            <figcaption>
+                                Architecture of the RR-enhanced 1D ResNet
+                            </figcaption>
+                        </figure>
 
                     </div>
+
+                    <!-- REMAINING PROJECT FIGURES -->
+
+                    <div class="ecg-project-gallery">
+
+                        <figure>
+                            <img
+                                src="images/projects/ecg_dl/heartbeat_example.png"
+                                alt="Example of R-peak-centred ECG heartbeat windows"
+                                loading="lazy"
+                            >
+                            <figcaption>
+                                R-peak-centred ECG heartbeat windows
+                            </figcaption>
+                        </figure>
+                        
+                        <figure>
+                            <img
+                                src="images/projects/ecg_dl/mitbih_confusion_matrix.png"
+                                alt="Confusion matrix for MIT-BIH held-out test evaluation"
+                                loading="lazy"
+                            >
+                            <figcaption>
+                                MIT-BIH held-out test confusion matrix
+                            </figcaption>
+                        </figure>
+                        
+                        <figure>
+                            <img
+                                src="images/projects/ecg_dl/prediction_distribution.png"
+                                alt="Comparison of true and predicted heartbeat class distributions"
+                                loading="lazy"
+                            >
+                            <figcaption>
+                                True versus predicted heartbeat class distributions
+                            </figcaption>
+                        </figure>
+
+                        <figure>
+                            <img
+                                src="images/projects/ecg_dl/optimization_training.png"
+                                alt="Model optimization and training results"
+                                loading="lazy"
+                            >
+                            <figcaption>
+                                Model optimization and training results
+                            </figcaption>
+                        </figure>
+
+                        
+
+                        <figure>
+                            <img
+                                src="images/projects/ecg_dl/incart_confusion_matrix.png"
+                                alt="Confusion matrix for independent INCART evaluation"
+                                loading="lazy"
+                            >
+                            <figcaption>
+                                INCART external evaluation confusion matrix
+                            </figcaption>
+                        </figure>
+
+                        
+
+                        
+
+                    </div>
+
                 </div>
             </article>
 
